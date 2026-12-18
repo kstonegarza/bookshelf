@@ -1,0 +1,1069 @@
+{
+ "updated": "2026-12-13",
+ "items": [
+  {
+   "series": "A Court of Thorns and Roses",
+   "author": "Sarah J. Maas",
+   "nextTitle": "A Court of Frost and Starlight",
+   "nextNumber": "4",
+   "releaseDate": "2018",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "A Court of Thorns and Roses"
+    },
+    {
+     "n": 2,
+     "title": "A Court of Mist and Fury"
+    },
+    {
+     "n": 3,
+     "title": "A Court of Wings and Ruin"
+    }
+   ]
+  },
+  {
+   "series": "A Court of Thorns and Roses",
+   "author": "Sarah J. Maas",
+   "nextTitle": "A Court of Forgotten Melody",
+   "nextNumber": "7",
+   "releaseDate": "2027-01-12",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "A Court of Thorns and Roses"
+    },
+    {
+     "n": 2,
+     "title": "A Court of Mist and Fury"
+    },
+    {
+     "n": 3,
+     "title": "A Court of Wings and Ruin"
+    },
+    {
+     "n": 4,
+     "title": "A Court of Frost and Starlight"
+    },
+    {
+     "n": 5,
+     "title": "A Court of Silver Flames"
+    },
+    {
+     "n": 6,
+     "title": "A Court of Splintered Harmony"
+    }
+   ]
+  },
+  {
+   "series": "Emily Wilde",
+   "author": "Heather Fawcett",
+   "nextTitle": "Emily Wilde's History of Dark Faerie",
+   "nextNumber": "4",
+   "releaseDate": "2027-01-19",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Emily Wilde's Encyclopaedia of Faeries"
+    },
+    {
+     "n": 2,
+     "title": "Emily Wilde's Map of the Otherlands"
+    },
+    {
+     "n": 3,
+     "title": "Emily Wilde's Compendium of Lost Tales"
+    }
+   ]
+  },
+  {
+   "series": "The Spellshop",
+   "author": "Sarah Beth Durst",
+   "nextTitle": "The Magical Cheese Emporium",
+   "nextNumber": "4",
+   "releaseDate": "2027-01-19",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Spellshop"
+    },
+    {
+     "n": 2,
+     "title": "The Enchanted Greenhouse"
+    },
+    {
+     "n": 3,
+     "title": "Sea of Charms"
+    }
+   ]
+  },
+  {
+   "series": "Songs for the Sinless",
+   "author": "Tessonja Odette",
+   "nextTitle": "The Words That Weave the Dark",
+   "nextNumber": "2",
+   "releaseDate": "2027-02-02",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Lies That Summon the Night"
+    }
+   ]
+  },
+  {
+   "series": "The Ashen Series",
+   "author": "Demi Winters",
+   "nextTitle": "Kingdom of Claw",
+   "nextNumber": "2",
+   "releaseDate": "2025-02-04",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Road of Bones"
+    }
+   ]
+  },
+  {
+   "series": "The Ashen Series",
+   "author": "Demi Winters",
+   "nextTitle": "Dawn of the North",
+   "nextNumber": "3",
+   "releaseDate": "2027-02-02",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Road of Bones"
+    },
+    {
+     "n": 2,
+     "title": "Kingdom of Claw"
+    }
+   ]
+  },
+  {
+   "series": "Crowns of Nyaxia",
+   "author": "Carissa Broadbent",
+   "nextTitle": "The Songbird and the Heart of Stone",
+   "nextNumber": "3",
+   "releaseDate": null,
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Serpent and the Wings of Night"
+    },
+    {
+     "n": 2,
+     "title": "The Ashes and the Star-Cursed King"
+    }
+   ]
+  },
+  {
+   "series": "Crowns of Nyaxia",
+   "author": "Carissa Broadbent",
+   "nextTitle": "The Lion and the Deathless Dark",
+   "nextNumber": "5",
+   "releaseDate": "2027-02-25",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Serpent and the Wings of Night"
+    },
+    {
+     "n": 2,
+     "title": "The Ashes and the Star-Cursed King"
+    },
+    {
+     "n": 3,
+     "title": "The Songbird and the Heart of Stone"
+    },
+    {
+     "n": 4,
+     "title": "The Fallen and the Kiss of Dusk"
+    }
+   ]
+  },
+  {
+   "series": "Empire of Blood",
+   "author": "Stacia Stark",
+   "nextTitle": "We Who Will Rise",
+   "nextNumber": "2",
+   "releaseDate": "2027-03-16",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "We Who Will Die"
+    }
+   ]
+  },
+  {
+   "series": "The Stonewater Kingdom",
+   "author": "Rachel Gillig",
+   "nextTitle": "The Sprite and the Gargoyle",
+   "nextNumber": null,
+   "releaseDate": "2027-03-16",
+   "released": false,
+   "kind": "companion novella",
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Knight and the Moth"
+    },
+    {
+     "n": 2,
+     "title": "The Knave and the Moon"
+    }
+   ]
+  },
+  {
+   "series": "Seasons of Carnage",
+   "author": "Brynne Weaver",
+   "nextTitle": "Hunting Season",
+   "nextNumber": "3",
+   "releaseDate": "2027-03-30",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Tourist Season"
+    },
+    {
+     "n": 2,
+     "title": "Harvest Season"
+    }
+   ]
+  },
+  {
+   "series": "Castle Knoll Files",
+   "author": "Kristen Perrin",
+   "nextTitle": "How to Seal Your Own Fate",
+   "nextNumber": "2",
+   "releaseDate": null,
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "How to Solve Your Own Murder"
+    }
+   ]
+  },
+  {
+   "series": "Castle Knoll Files",
+   "author": "Kristen Perrin",
+   "nextTitle": "How to Bury Your Own Secrets",
+   "nextNumber": "4",
+   "releaseDate": "2027-04-27",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "How to Solve Your Own Murder"
+    },
+    {
+     "n": 2,
+     "title": "How to Seal Your Own Fate"
+    },
+    {
+     "n": 3,
+     "title": "How to Cheat Your Own Death"
+    }
+   ]
+  },
+  {
+   "series": "The Devils",
+   "author": "Joe Abercrombie",
+   "nextTitle": "The Heretics",
+   "nextNumber": "2",
+   "releaseDate": "2027-05-11",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Devils"
+    }
+   ]
+  },
+  {
+   "series": "The Artisan Trilogy",
+   "author": "Stacey McEwan",
+   "nextTitle": "A Final Anarchy",
+   "nextNumber": "3",
+   "releaseDate": "2027-06-08",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "A Forbidden Alchemy"
+    },
+    {
+     "n": 2,
+     "title": "A Forsaken Prophecy"
+    }
+   ]
+  },
+  {
+   "series": "Eternal Path Trilogy",
+   "author": "Antonia Hodgson",
+   "nextTitle": "The Fox in Winter",
+   "nextNumber": "2",
+   "releaseDate": "2027-10-05",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Raven Scholar"
+    }
+   ]
+  },
+  {
+   "series": "Crown of Hearts and Chaos",
+   "author": "Susanne Valenti & Caroline Peckham",
+   "nextTitle": "Lightwing",
+   "nextNumber": "2",
+   "releaseDate": "2026-11-03",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Hollow"
+    }
+   ]
+  },
+  {
+   "series": "Crown of Hearts and Chaos",
+   "author": "Susanne Valenti & Caroline Peckham",
+   "nextTitle": "Moonsinger",
+   "nextNumber": "3",
+   "releaseDate": "2027-11-02",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Hollow"
+    },
+    {
+     "n": 2,
+     "title": "Lightwing"
+    }
+   ]
+  },
+  {
+   "series": "Wicked Games",
+   "author": "Kaylie Smith",
+   "nextTitle": "Daemonica",
+   "nextNumber": "3",
+   "releaseDate": "2027-04-13",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Phantasma"
+    },
+    {
+     "n": 2,
+     "title": "Enchantra"
+    }
+   ]
+  },
+  {
+   "series": "Witch Walker",
+   "author": "Charissa Weaks",
+   "nextTitle": "The Wolf and the Witch",
+   "nextNumber": "3",
+   "releaseDate": "2023",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Witch Collector"
+    },
+    {
+     "n": 2,
+     "title": "City of Ruin"
+    }
+   ]
+  },
+  {
+   "series": "Witch Walker",
+   "author": "Charissa Weaks",
+   "nextTitle": "Kingdom of the Forgotten",
+   "nextNumber": "4",
+   "releaseDate": "2027-02-16",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Witch Collector"
+    },
+    {
+     "n": 2,
+     "title": "City of Ruin"
+    },
+    {
+     "n": 3,
+     "title": "The Wolf and the Witch"
+    }
+   ]
+  },
+  {
+   "series": "The Dresden Files",
+   "author": "Jim Butcher",
+   "nextTitle": "Mirror Mirror",
+   "nextNumber": "19",
+   "releaseDate": "2027",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Storm Front"
+    },
+    {
+     "n": 2,
+     "title": "Fool Moon"
+    },
+    {
+     "n": 3,
+     "title": "Grave Peril"
+    },
+    {
+     "n": 4,
+     "title": "Summer Knight"
+    },
+    {
+     "n": 5,
+     "title": "Death Masks"
+    },
+    {
+     "n": 6,
+     "title": "Blood Rites"
+    },
+    {
+     "n": 7,
+     "title": "Dead Beat"
+    },
+    {
+     "n": 8,
+     "title": "Proven Guilty"
+    },
+    {
+     "n": 9,
+     "title": "White Night"
+    },
+    {
+     "n": 10,
+     "title": "Small Favor"
+    },
+    {
+     "n": 11,
+     "title": "Turn Coat"
+    },
+    {
+     "n": 12,
+     "title": "Changes"
+    },
+    {
+     "n": 13,
+     "title": "Ghost Story"
+    },
+    {
+     "n": 14,
+     "title": "Cold Days"
+    },
+    {
+     "n": 15,
+     "title": "Skin Game"
+    },
+    {
+     "n": 16,
+     "title": "Peace Talks"
+    },
+    {
+     "n": 17,
+     "title": "Battle Ground"
+    },
+    {
+     "n": 18,
+     "title": "Twelve Months"
+    }
+   ]
+  },
+  {
+   "series": "Maggie the Undying",
+   "author": "Ilona Andrews",
+   "nextTitle": "This Crown Will Not Rule Me",
+   "nextNumber": "2",
+   "releaseDate": "2027-09-21",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "This Kingdom Will Not Kill Me"
+    }
+   ]
+  },
+  {
+   "series": "Alchemy of Secrets",
+   "author": "Stephanie Garber",
+   "nextTitle": null,
+   "nextNumber": "2",
+   "releaseDate": "2027",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Alchemy of Secrets"
+    }
+   ]
+  },
+  {
+   "series": "The Nine Gentlemen",
+   "author": "Edith Birde",
+   "nextTitle": null,
+   "nextNumber": "2",
+   "releaseDate": null,
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Because I Killed Him"
+    }
+   ]
+  },
+  {
+   "series": "The Aesymarean Duet",
+   "author": "Parker Lennox & Bree Grenwich",
+   "nextTitle": null,
+   "nextNumber": "2",
+   "releaseDate": null,
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Ascended"
+    }
+   ]
+  },
+  {
+   "series": "Morbid Realities",
+   "author": "J.L. Vampa",
+   "nextTitle": null,
+   "nextNumber": "2",
+   "releaseDate": "2027",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Exorcism of Faeries"
+    }
+   ]
+  },
+  {
+   "series": "Reap & Sow",
+   "author": "Charlotte B. Plumb",
+   "nextTitle": null,
+   "nextNumber": "2",
+   "releaseDate": null,
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Reap & Sow"
+    }
+   ]
+  },
+  {
+   "series": "Dungeon Crawler Carl",
+   "author": "Matt Dinniman",
+   "nextTitle": "A Parade of Horribles",
+   "nextNumber": "8",
+   "releaseDate": "2026-05-12",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Dungeon Crawler Carl"
+    },
+    {
+     "n": 2,
+     "title": "Carl's Doomsday Scenario"
+    },
+    {
+     "n": 3,
+     "title": "The Dungeon Anarchist's Cookbook"
+    },
+    {
+     "n": 4,
+     "title": "The Gate of the Feral Gods"
+    },
+    {
+     "n": 5,
+     "title": "The Butcher's Masquerade"
+    },
+    {
+     "n": 6,
+     "title": "The Eye of the Bedlam Bride"
+    },
+    {
+     "n": 7,
+     "title": "This Inevitable Ruin"
+    }
+   ]
+  },
+  {
+   "series": "Hawthorne & Horowitz",
+   "author": "Anthony Horowitz",
+   "nextTitle": "The Sentence Is Death",
+   "nextNumber": "2",
+   "releaseDate": null,
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Word Is Murder"
+    }
+   ]
+  },
+  {
+   "series": "Before the Coffee Gets Cold",
+   "author": "Toshikazu Kawaguchi",
+   "nextTitle": "Tales from the Cafe",
+   "nextNumber": "2",
+   "releaseDate": null,
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Before the Coffee Gets Cold"
+    }
+   ]
+  },
+  {
+   "series": "Gentle Apocalypse",
+   "author": "M.H. Foster",
+   "nextTitle": "Band of Others",
+   "nextNumber": "3",
+   "releaseDate": "2026-12-29",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Demon Overlord's Retirement Plan"
+    },
+    {
+     "n": 2,
+     "title": "Love, Politics, and Other Acts of War"
+    }
+   ]
+  },
+  {
+   "series": "The Forest Where the Phoenix Sleeps",
+   "author": "Brooke Marley Jones",
+   "nextTitle": "Embers Bloom Beneath a Phoenix Sky",
+   "nextNumber": "2",
+   "releaseDate": "2026-11-17",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Forest Where the Phoenix Sleeps"
+    }
+   ]
+  },
+  {
+   "series": "We'll Prescribe You a Cat",
+   "author": "Syou Ishida",
+   "nextTitle": "Welcome to the Kokoro Cat Clinic",
+   "nextNumber": "3",
+   "releaseDate": "2026-09-22",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "We'll Prescribe You a Cat"
+    },
+    {
+     "n": 2,
+     "title": "We'll Prescribe You Another Cat"
+    }
+   ]
+  },
+  {
+   "series": "Zodiac Academy",
+   "author": "Caroline Peckham & Susanne Valenti",
+   "nextTitle": "Restless Stars",
+   "nextNumber": "9",
+   "releaseDate": "2025-12-09",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Awakening"
+    },
+    {
+     "n": 2,
+     "title": "Ruthless Fae"
+    },
+    {
+     "n": 3,
+     "title": "The Reckoning"
+    },
+    {
+     "n": 4,
+     "title": "Shadow Princess"
+    },
+    {
+     "n": 5,
+     "title": "Cursed Fates"
+    },
+    {
+     "n": 6,
+     "title": "Fated Throne"
+    },
+    {
+     "n": 7,
+     "title": "Heartless Sky"
+    },
+    {
+     "n": 8,
+     "title": "Sorrow and Starlight"
+    }
+   ]
+  },
+  {
+   "series": "Villains",
+   "author": "V.E. Schwab",
+   "nextTitle": "Vengeful",
+   "nextNumber": "2",
+   "releaseDate": "2018",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Vicious"
+    }
+   ]
+  },
+  {
+   "series": "The Library Trilogy",
+   "author": "Mark Lawrence",
+   "nextTitle": "The Bookshop Book",
+   "nextNumber": null,
+   "releaseDate": "2026-10-20",
+   "released": true,
+   "kind": "companion",
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Book That Wouldn't Burn"
+    },
+    {
+     "n": 2,
+     "title": "The Book That Broke the World"
+    },
+    {
+     "n": 3,
+     "title": "The Book That Held Her Heart"
+    }
+   ]
+  },
+  {
+   "series": "Dean Koontz's Frankenstein",
+   "author": "Dean Koontz",
+   "nextTitle": "Prodigal Son",
+   "nextNumber": "1",
+   "releaseDate": "2005",
+   "released": true,
+   "priorBooks": []
+  },
+  {
+   "series": "Odd Thomas",
+   "author": "Dean Koontz",
+   "nextTitle": "Odd Interlude",
+   "nextNumber": "5",
+   "releaseDate": "2012",
+   "released": true,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Odd Thomas"
+    },
+    {
+     "n": 2,
+     "title": "Forever Odd"
+    },
+    {
+     "n": 3,
+     "title": "Brother Odd"
+    },
+    {
+     "n": 4,
+     "title": "Odd Hours"
+    }
+   ]
+  },
+  {
+   "series": "The Ashen Series",
+   "author": "Demi Winters",
+   "nextTitle": "Embers of Chaos",
+   "nextNumber": 4,
+   "releaseDate": "2027-05",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Road of Bones"
+    },
+    {
+     "n": 2,
+     "title": "Kingdom of Claw"
+    },
+    {
+     "n": 3,
+     "title": "Dawn of the North"
+    }
+   ]
+  },
+  {
+   "series": "Standalone",
+   "author": "Dean Koontz",
+   "nextTitle": "A Storm So Bright and Beautiful",
+   "nextNumber": null,
+   "releaseDate": "2027-01",
+   "released": false,
+   "youveRead": [
+    "The Bad Weather Friend",
+    "77 Shadow Street",
+    "Brother Odd",
+    "City of Night",
+    "Cold Fire"
+   ],
+   "priorBooks": []
+  },
+  {
+   "series": "Standalone",
+   "author": "Stephen King",
+   "nextTitle": "The End Times: Volume One",
+   "nextNumber": null,
+   "releaseDate": "2027-03-09",
+   "released": false,
+   "youveRead": [
+    "Other Worlds Than These",
+    "11/22/63",
+    "Fairy Tale",
+    "Dreamcatcher",
+    "If It Bleeds"
+   ],
+   "priorBooks": [],
+   "kind": "with Ben Percy"
+  },
+  {
+   "series": "Standalone",
+   "author": "Anthony Horowitz",
+   "nextTitle": "Sherlock",
+   "nextNumber": null,
+   "releaseDate": "2026-11",
+   "released": true,
+   "youveRead": [
+    "Magpie Murders",
+    "Marble Hall Murders",
+    "Moonflower Murders",
+    "The Word Is Murder"
+   ],
+   "priorBooks": [],
+   "kind": "anthology with S.A. Cosby, Joe Hill and others"
+  },
+  {
+   "series": "Standalone",
+   "author": "Brynne Weaver",
+   "nextTitle": "Love Antidote",
+   "nextNumber": null,
+   "releaseDate": "2026-09-15",
+   "released": true,
+   "youveRead": [
+    "Harvest Season",
+    "Tourist Season"
+   ],
+   "priorBooks": [],
+   "kind": "audio novella"
+  },
+  {
+   "series": "Standalone",
+   "author": "TJ Klune",
+   "nextTitle": "The Stars Look Like Home",
+   "nextNumber": null,
+   "releaseDate": "2027-01-12",
+   "released": false,
+   "youveRead": [
+    "The House in the Cerulean Sea",
+    "Somewhere Beyond the Sea"
+   ],
+   "priorBooks": []
+  },
+  {
+   "series": "Standalone",
+   "author": "Sarah Beth Durst",
+   "nextTitle": "The Ninth Life of an Erstwhile Witch",
+   "nextNumber": null,
+   "releaseDate": "2027-07-13",
+   "released": false,
+   "youveRead": [
+    "The Spellshop",
+    "Sea of Charms",
+    "The Enchanted Greenhouse"
+   ],
+   "priorBooks": []
+  },
+  {
+   "series": "Standalone",
+   "author": "Neil deGrasse Tyson",
+   "nextTitle": "Lost in Space: 5,000 Facts for Navigating the Universe",
+   "nextNumber": null,
+   "releaseDate": "2026-09-15",
+   "released": true,
+   "youveRead": [
+    "Astrophysics for People in a Hurry",
+    "Just Visiting This Planet",
+    "Merlin's Tour of the Universe",
+    "Starry Messenger"
+   ],
+   "priorBooks": [],
+   "kind": "with Lindsey Nyx Walker"
+  },
+  {
+   "series": "Standalone",
+   "author": "David Quammen",
+   "nextTitle": "The Devil on the Run",
+   "nextNumber": null,
+   "releaseDate": "2027-03-16",
+   "released": false,
+   "youveRead": [
+    "Spillover",
+    "Breathless",
+    "The Chimp and the River"
+   ],
+   "priorBooks": []
+  },
+  {
+   "series": "The Black Jewels",
+   "author": "Anne Bishop",
+   "nextTitle": null,
+   "nextNumber": "13",
+   "releaseDate": "2027",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Daughter of the Blood"
+    },
+    {
+     "n": 2,
+     "title": "Heir to the Shadows"
+    },
+    {
+     "n": 3,
+     "title": "Queen of the Darkness"
+    },
+    {
+     "n": 4,
+     "title": "The Invisible Ring"
+    },
+    {
+     "n": 5,
+     "title": "Dreams Made Flesh"
+    },
+    {
+     "n": 6,
+     "title": "Tangled Webs"
+    },
+    {
+     "n": 7,
+     "title": "The Shadow Queen"
+    },
+    {
+     "n": 8,
+     "title": "Shalador's Lady"
+    },
+    {
+     "n": 9,
+     "title": "Twilight's Dawn"
+    },
+    {
+     "n": 10,
+     "title": "The Queen's Bargain"
+    },
+    {
+     "n": 11,
+     "title": "The Queen's Weapons"
+    },
+    {
+     "n": 12,
+     "title": "The Queen's Price"
+    }
+   ]
+  },
+  {
+   "series": "Standalone",
+   "author": "Paul Tremblay",
+   "nextTitle": "Dead but Dreaming of Electric Sheep",
+   "nextNumber": null,
+   "releaseDate": "2026-07",
+   "released": true,
+   "youveRead": [
+    "A Head Full of Ghosts",
+    "The Cabin at the End of the World",
+    "Horror Movie",
+    "Another"
+   ],
+   "priorBooks": []
+  },
+  {
+   "series": "The Cinder Spires",
+   "author": "Jim Butcher",
+   "nextTitle": null,
+   "nextNumber": "3",
+   "releaseDate": "2027",
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "The Aeronaut's Windlass"
+    },
+    {
+     "n": 2,
+     "title": "The Olympian Affair"
+    }
+   ]
+  },
+  {
+   "series": "Viridian Deep",
+   "author": "Terry Brooks",
+   "nextTitle": null,
+   "nextNumber": "4",
+   "releaseDate": null,
+   "released": false,
+   "priorBooks": [
+    {
+     "n": 1,
+     "title": "Child of Light"
+    },
+    {
+     "n": 2,
+     "title": "Daughter of Darkness"
+    },
+    {
+     "n": 3,
+     "title": "Sister of Starlit Seas"
+    }
+   ]
+  }
+ ]
+}

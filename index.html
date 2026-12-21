@@ -90,6 +90,9 @@ input[type=search].ctl{flex:1 1 200px}
 .sheet p{margin:4px 0}
 .sheet .meta{color:var(--mute);font-size:15px}
 .sheet .teen{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel);font-size:15px}
+.disc{font-size:14px;line-height:1.45;color:var(--mute);margin:-8px 0 16px;max-width:62ch}
+.sheet .teen .td{margin-top:5px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.sheet .teen .cn{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;line-height:1.4}.sheet .teen .cn p{margin:2px 0}.sheet .teen .cn b{font-weight:700}.sheet .teen .cn .cs{font-size:12px;color:var(--mute)}.sheet .teen .cn .nf{color:var(--mute)}
 .sheet .teen p{margin:0}.sheet .teen .tk{font-weight:700}.sheet .teen .tn{margin-top:3px;color:var(--mute)}
 .sheet .about{margin-top:12px}.sheet .rate{color:#c8902a;font-weight:700;font-size:16px;margin:0 0 4px}.sheet .rate .of{color:var(--mute);font-weight:400}
 .sheet .sb{position:relative;display:inline-block;letter-spacing:1px;color:var(--line);vertical-align:-1px}.sheet .sb span{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#d89a2b}
@@ -143,7 +146,7 @@ input[type=search].ctl{flex:1 1 200px}
 .band{position:sticky;top:0;z-index:4}
 .band.docked{padding-block:8px 6px}
 .band.docked .wrap{padding:10px 18px 12px}
-.band.docked .lede,.band.docked .go,.band.docked .figs,.band.docked .legend,.band.docked .note{display:none}
+.band.docked .lede,.band.docked .disc,.band.docked .go,.band.docked .figs,.band.docked .legend,.band.docked .note{display:none}
 .band.docked h1{font-size:28px;margin:0}
 .band.docked .tabs{margin:6px 0 8px}
 .tailgap{height:100vh;height:100lvh}  /* v39: open space at the end so the whole pinned fireplace room shows again */
@@ -162,6 +165,7 @@ input[type=search].ctl{flex:1 1 200px}
     <div>
       <h1>Kristi's Bookshelf</h1>
       <p class="lede">Everything from your StoryGraph library plus the books added in this channel, shelved by genre. Tap a spine for details.</p>
+      <p class="disc">About the teen marker: it shows what I was willing to let my 13-year-old read, judged mainly on sexual content. Tap a book to also see what reviews and parent guides say about its language, violence and adult themes, so other parents can weigh those for their own kids before recommending it.</p>
       <a class="go" href="upcoming.html">Upcoming releases in your series →</a>
     </div>
     <div class="figs" id="figs"></div>
@@ -210,7 +214,7 @@ input[type=search].ctl{flex:1 1 200px}
     <p class="rate" id="dR"></p>
     <p class="desc" id="dX"></p>
   </div>
-  <div class="teen"><p class="tk" id="dK"></p><p class="tn" id="dN"></p></div>
+  <div class="teen"><p class="tk" id="dK"></p><p class="tn" id="dN"></p><div class="cn" id="dCN"></div><p class="td">(The teen marker is what I was willing to let my 13-year-old read, judged mainly on sexual content. The language, violence and themes lines are what reviews and parent guides say, for other parents to weigh.)</p></div>
 </div></div>
 
 <script>
@@ -365,6 +369,10 @@ function open(i){
   const k=b.k==='Yes'?'Teen OK':b.k==='No'?'Not teen OK':'Teen check: not done yet';
   $('dK').textContent=k+' · '+ageGuide(b);
   $('dN').textContent=b.n&&b.k!=='Unverified'?(b.n[0].toUpperCase()+b.n.slice(1)).replace(/\.?$/,'.'):'';$('dN').hidden=!$('dN').textContent;
+  const CN=$('dCN');CN.textContent='';const ln=(lab,txt,cl)=>{const p=document.createElement('p');if(cl)p.className=cl;if(lab){const e=document.createElement('b');e.textContent=lab+': ';p.append(e)}p.append(txt);CN.append(p)};
+  const parts=[...(b.c||'').matchAll(/(Language|Violence|Themes):\s*([\s\S]*?)(?=;\s*(?:Language|Violence|Themes):|$)/g)];
+  if(parts.length){for(const [,lab,v] of parts){const t=v.trim().replace(/;$/,'');ln(lab,/^not found/i.test(t)?'no info found'+t.replace(/^not found/i,''):t)}if(b.cs)ln('',"Sources: "+b.cs,'cs')}
+  else ln('Language, violence and themes',b.c==='No info found'?'no info found in reviews or parent guides':'not checked yet','nf');
   const C=$('dC'),S=spOf(b);C.hidden=true;C.onload=null;C.onerror=null;C.removeAttribute('src');   // front cover, only where the right book's cover was found
   if(S&&S.cv){C.alt='Cover of '+b.t;C.onload=()=>{C.hidden=C.naturalWidth<20||(C.naturalWidth==128&&C.naturalHeight==170)};C.onerror=()=>{C.hidden=true};C.src=S.cv}
   $('sheet').hidden=false;$('close').focus();

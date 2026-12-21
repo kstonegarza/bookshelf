@@ -139,6 +139,13 @@ input[type=search].ctl{flex:1 1 200px}
 #room .scene{position:absolute;left:50%;top:var(--st,0px);margin:0;transform:translateX(-50%)}
 .scenegap{width:min(1300px,calc(100% - 32px));height:clamp(130px,18.5vw,240px);margin:6px auto 0}
 .band,.case,.floor{position:relative;z-index:1}
+/* keep the banner docked at the top while the shelves scroll; once scrolled it shrinks to the title, tabs and filters */
+.band{position:sticky;top:0;z-index:4}
+.band.docked{padding-block:8px 6px}
+.band.docked .wrap{padding:10px 18px 12px}
+.band.docked .lede,.band.docked .go,.band.docked .figs,.band.docked .legend,.band.docked .note{display:none}
+.band.docked h1{font-size:28px;margin:0}
+.band.docked .tabs{margin:6px 0 8px}
 .tailgap{height:100vh;height:100lvh}  /* v39: open space at the end so the whole pinned fireplace room shows again */
 
 /* v44: mahogany case with cream trim on the frame edges, shelf lips and wainscot top */
@@ -383,4 +390,9 @@ Promise.all([fetch('books.json').then(r=>r.json()),fetch('spines.json').then(r=>
     Promise.allSettled([...fl].map(f=>document.fonts.load(f,'Ab'))).then(()=>{render();placeScene()})}
 }).catch(()=>{$('case').innerHTML='<div class="empty">The book list didn\'t load. Try reloading the page.</div>'});
 }
+
+(()=>{const B=document.querySelector('.band');if(!B)return;let on=false;   // dock the banner: shrink it once the page scrolls, keeping the page from jumping
+  const set=d=>{if(d===on)return;on=d;if(d){const h=B.offsetHeight;B.classList.add('docked');B.style.marginBottom=Math.max(0,h-B.offsetHeight)+'px'}else{B.classList.remove('docked');B.style.marginBottom=''}};
+  const chk=()=>{const y=window.scrollY;if(!on&&y>160)set(true);else if(on&&y<40)set(false)};
+  addEventListener('scroll',chk,{passive:true});addEventListener('resize',()=>{if(on){set(false);chk()}});chk()})();
 </script>

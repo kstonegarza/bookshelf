@@ -92,6 +92,8 @@ input[type=search].ctl{flex:1 1 200px}
 .sheet .teen{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--panel);font-size:15px}
 .disc{font-size:14px;line-height:1.45;color:var(--mute);margin:-8px 0 16px;max-width:62ch}
 .sheet .teen .td{margin-top:5px;font-size:12.5px;line-height:1.4;color:var(--mute)}
+.sheet .teen .x18.ot{background:#c8902a}
+.sheet .teen .x18{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--no);color:#fff;font-size:13px;font-weight:700;vertical-align:1px}
 .sheet .teen .cn{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:14px;line-height:1.4}.sheet .teen .cn p{margin:2px 0}.sheet .teen .cn b{font-weight:700}.sheet .teen .cn .cs{font-size:12px;color:var(--mute)}.sheet .teen .cn .nf{color:var(--mute)}
 .sheet .teen p{margin:0}.sheet .teen .tk{font-weight:700}.sheet .teen .tn{margin-top:3px;color:var(--mute)}
 .sheet .about{margin-top:12px}.sheet .rate{color:#c8902a;font-weight:700;font-size:16px;margin:0 0 4px}.sheet .rate .of{color:var(--mute);font-weight:400}
@@ -165,7 +167,7 @@ input[type=search].ctl{flex:1 1 200px}
     <div>
       <h1>Kristi's Bookshelf</h1>
       <p class="lede">Everything from your StoryGraph library plus the books added in this channel, shelved by genre. Tap a spine for details.</p>
-      <p class="disc">About the teen marker: it shows what I was willing to let my 13-year-old read, judged mainly on sexual content. Tap a book to also see what reviews and parent guides say about its language, violence and adult themes, so other parents can weigh those for their own kids before recommending it.</p>
+      <p class="disc">About the teen marker: it shows what I was willing to let my 13-year-old read, judged mainly on sexual content. Tap a book to also see what reviews and parent guides say about its language, violence and adult themes, so other parents can weigh those for their own kids before recommending it. Books marked &ldquo;Kristi&#39;s rating: 18+&rdquo; have on-page sex scenes, rape or sexual violence according to those sources; &ldquo;Older teen&rdquo; marks books I&#39;d wait on until she&#39;s a little older. Both are my personal ratings and may differ from the publisher&#39;s age rating.</p>
       <a class="go" href="upcoming.html">Upcoming releases in your series →</a>
     </div>
     <div class="figs" id="figs"></div>
@@ -214,7 +216,7 @@ input[type=search].ctl{flex:1 1 200px}
     <p class="rate" id="dR"></p>
     <p class="desc" id="dX"></p>
   </div>
-  <div class="teen"><p class="tk" id="dK"></p><p class="tn" id="dN"></p><div class="cn" id="dCN"></div><p class="td">(The teen marker is what I was willing to let my 13-year-old read, judged mainly on sexual content. The language, violence and themes lines are what reviews and parent guides say, for other parents to weigh.)</p></div>
+  <div class="teen"><p class="tk" id="dK"></p><p class="tn" id="dN"></p><div class="cn" id="dCN"></div><p class="td">(The teen marker is what I was willing to let my 13-year-old read, judged mainly on sexual content. The language, violence and themes lines are what reviews and parent guides say, for other parents to weigh. My 18+ rating covers on-page sex, rape and sexual violence, and Older teen means I&#39;d wait until she&#39;s a little older; both may differ from the publisher&#39;s age rating.)</p></div>
 </div></div>
 
 <script>
@@ -367,7 +369,7 @@ function open(i){
   const R=$('dR');R.hidden=b.r==null;R.innerHTML=b.r==null?'':'Your rating: '+starRow(b.r)+' <span class="of">'+b.r+' of 5</span>';
   const X=$('dX');X.textContent=b.ds||'Description coming soon.';X.className='desc'+(b.ds?'':' none');
   const k=b.k==='Yes'?'Teen OK':b.k==='No'?'Not teen OK':'Teen check: not done yet';
-  $('dK').textContent=k+' · '+ageGuide(b);
+  $('dK').textContent=k+' · '+(b.x18||b.kr?'':ageGuide(b));if(b.x18||b.kr){const e=document.createElement('span');e.className='x18'+(b.x18?'':' ot');e.textContent="Kristi's rating: "+(b.x18?'18+':b.kr);$('dK').append(e)}
   $('dN').textContent=b.n&&b.k!=='Unverified'?(b.n[0].toUpperCase()+b.n.slice(1)).replace(/\.?$/,'.'):'';$('dN').hidden=!$('dN').textContent;
   const CN=$('dCN');CN.textContent='';const ln=(lab,txt,cl)=>{const p=document.createElement('p');if(cl)p.className=cl;if(lab){const e=document.createElement('b');e.textContent=lab+': ';p.append(e)}p.append(txt);CN.append(p)};
   const parts=[...(b.c||'').matchAll(/(Language|Violence|Themes):\s*([\s\S]*?)(?=;\s*(?:Language|Violence|Themes):|$)/g)];

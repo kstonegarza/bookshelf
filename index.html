@@ -366,7 +366,7 @@ function open(i){
   $('dK').textContent=k+' · '+ageGuide(b);
   $('dN').textContent=b.n&&b.k!=='Unverified'?(b.n[0].toUpperCase()+b.n.slice(1)).replace(/\.?$/,'.'):'';$('dN').hidden=!$('dN').textContent;
   const C=$('dC'),S=spOf(b);C.hidden=true;C.onload=null;C.onerror=null;C.removeAttribute('src');   // front cover, only where the right book's cover was found
-  if(S&&S.cv){C.alt='Cover of '+b.t;C.onload=()=>{C.hidden=C.naturalWidth<20};C.onerror=()=>{C.hidden=true};C.src=S.cv}
+  if(S&&S.cv){C.alt='Cover of '+b.t;C.onload=()=>{C.hidden=C.naturalWidth<20||(C.naturalWidth==128&&C.naturalHeight==170)};C.onerror=()=>{C.hidden=true};C.src=S.cv}
   $('sheet').hidden=false;$('close').focus();
 }
 $('case').addEventListener('click',e=>{const s=e.target.closest('.spine');if(s)open(+s.dataset.i)});
@@ -377,7 +377,7 @@ $('tabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
 ['shelfSel','teenOnly','q'].forEach(id=>$(id).addEventListener('input',render));
 function placeScene(){const g=$('scenegap'),sc=document.querySelector('#room .scene');if(!g||!sc)return;const top=g.getBoundingClientRect().top+window.scrollY,vh=$('room').clientHeight||window.innerHeight;$('room').style.setProperty('--st',Math.max(0,Math.min(top,vh-sc.getBoundingClientRect().height))+'px')}
 let plT;window.addEventListener('resize',()=>{clearTimeout(plT);plT=setTimeout(placeScene,150)});placeScene();
-const okSpec=v=>v&&/^#[0-9a-f]{6}$/i.test(v.bg)&&/^#[0-9a-f]{6}$/i.test(v.fg)&&/^[A-Za-z0-9 ]+$/.test(v.f)&&(!v.af||/^[A-Za-z0-9 ]+$/.test(v.af))&&(!v.ac||/^#[0-9a-f]{6}$/i.test(v.ac))&&(!v.sh||/^[0-9.px #a-f]+$/i.test(v.sh))&&(!v.cv||/^https:\/\/covers\.openlibrary\.org\/b\/(id|isbn|olid)\/[0-9A-Z]+-M\.jpg$/.test(v.cv))&&+v.w>=100&&+v.w<=900;
+const okSpec=v=>v&&/^#[0-9a-f]{6}$/i.test(v.bg)&&/^#[0-9a-f]{6}$/i.test(v.fg)&&/^[A-Za-z0-9 ]+$/.test(v.f)&&(!v.af||/^[A-Za-z0-9 ]+$/.test(v.af))&&(!v.ac||/^#[0-9a-f]{6}$/i.test(v.ac))&&(!v.sh||/^[0-9.px #a-f]+$/i.test(v.sh))&&(!v.cv||/^https:\/\/(covers\.openlibrary\.org\/b\/(id|isbn|olid)\/[0-9A-Z]+-M\.jpg|books\.google\.com\/books\/content\?vid=ISBN\d{13}&printsec=frontcover&img=1&zoom=1)$/.test(v.cv))&&+v.w>=100&&+v.w<=900;
 Promise.all([fetch('books.json').then(r=>r.json()),fetch('spines.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,sp])=>{
   books=Array.isArray(d)?d:[];
   SP={};for(const [k,v] of Object.entries(sp||{}))if(okSpec(v))SP[k]=v;   // a spine with a bad entry keeps its pastel look

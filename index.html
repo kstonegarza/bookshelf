@@ -95,6 +95,9 @@ input[type=search].ctl{flex:1 1 200px}
 .sheet .sb{position:relative;display:inline-block;letter-spacing:1px;color:var(--line);vertical-align:-1px}.sheet .sb span{position:absolute;left:0;top:0;overflow:hidden;white-space:nowrap;color:#d89a2b}
 .sheet .desc{font-size:16px;line-height:1.45;margin:0}.sheet .desc.none{color:var(--mute);font-style:italic}
 .sheet>div{max-height:82vh;overflow-y:auto}
+.sheet .cv{float:right;width:96px;height:auto;margin:34px 0 8px 14px;border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.sheet .teen{clear:both}
+@media (max-width:420px){.sheet .cv{width:78px}}
 .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.spine{transition:none}.spine:hover{transform:none}.fl .spine:hover{transform:translateY(var(--w)) rotate(-90deg)}.tilt .spine:hover{transform:rotate(var(--t))}}
 @media(max-width:600px){.figs{gap:20px}.row{gap:14px 2px}.case::before{left:-6px;right:-6px}.case::after{height:27px;-webkit-mask-size:90px 27px;mask-size:90px 27px}.floor{height:60px}}
@@ -191,6 +194,7 @@ input[type=search].ctl{flex:1 1 200px}
 <div class="floor" aria-hidden="true"></div><div class="tailgap" aria-hidden="true"></div>
 <div class="sheet" id="sheet" hidden><div role="dialog" aria-modal="false" aria-labelledby="dT">
   <button class="x" id="close" aria-label="Close">×</button>
+  <img class="cv" id="dC" alt="" hidden>
   <h2 id="dT"></h2>
   <p id="dA"></p>
   <p class="meta" id="dS"></p>
@@ -354,6 +358,8 @@ function open(i){
   const k=b.k==='Yes'?'Teen OK':b.k==='No'?'Not teen OK':'Teen check: not done yet';
   $('dK').textContent=k+' · '+ageGuide(b);
   $('dN').textContent=b.n&&b.k!=='Unverified'?(b.n[0].toUpperCase()+b.n.slice(1)).replace(/\.?$/,'.'):'';$('dN').hidden=!$('dN').textContent;
+  const C=$('dC'),S=spOf(b);C.hidden=true;C.onload=null;C.onerror=null;C.removeAttribute('src');   // front cover, only where the right book's cover was found
+  if(S&&S.cv){C.alt='Cover of '+b.t;C.onload=()=>{C.hidden=C.naturalWidth<20};C.onerror=()=>{C.hidden=true};C.src=S.cv}
   $('sheet').hidden=false;$('close').focus();
 }
 $('case').addEventListener('click',e=>{const s=e.target.closest('.spine');if(s)open(+s.dataset.i)});
@@ -364,7 +370,7 @@ $('tabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
 ['shelfSel','teenOnly','q'].forEach(id=>$(id).addEventListener('input',render));
 function placeScene(){const g=$('scenegap'),sc=document.querySelector('#room .scene');if(!g||!sc)return;const top=g.getBoundingClientRect().top+window.scrollY,vh=$('room').clientHeight||window.innerHeight;$('room').style.setProperty('--st',Math.max(0,Math.min(top,vh-sc.getBoundingClientRect().height))+'px')}
 let plT;window.addEventListener('resize',()=>{clearTimeout(plT);plT=setTimeout(placeScene,150)});placeScene();
-const okSpec=v=>v&&/^#[0-9a-f]{6}$/i.test(v.bg)&&/^#[0-9a-f]{6}$/i.test(v.fg)&&/^[A-Za-z0-9 ]+$/.test(v.f)&&(!v.af||/^[A-Za-z0-9 ]+$/.test(v.af))&&(!v.ac||/^#[0-9a-f]{6}$/i.test(v.ac))&&(!v.sh||/^[0-9.px #a-f]+$/i.test(v.sh))&&+v.w>=100&&+v.w<=900;
+const okSpec=v=>v&&/^#[0-9a-f]{6}$/i.test(v.bg)&&/^#[0-9a-f]{6}$/i.test(v.fg)&&/^[A-Za-z0-9 ]+$/.test(v.f)&&(!v.af||/^[A-Za-z0-9 ]+$/.test(v.af))&&(!v.ac||/^#[0-9a-f]{6}$/i.test(v.ac))&&(!v.sh||/^[0-9.px #a-f]+$/i.test(v.sh))&&(!v.cv||/^https:\/\/covers\.openlibrary\.org\/b\/(id|isbn|olid)\/[0-9A-Z]+-M\.jpg$/.test(v.cv))&&+v.w>=100&&+v.w<=900;
 Promise.all([fetch('books.json').then(r=>r.json()),fetch('spines.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,sp])=>{
   books=Array.isArray(d)?d:[];
   SP={};for(const [k,v] of Object.entries(sp||{}))if(okSpec(v))SP[k]=v;   // a spine with a bad entry keeps its pastel look

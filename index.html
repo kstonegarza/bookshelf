@@ -2,6 +2,8 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500;600;700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<!-- fonts for the spines matched to the real books (see spines.json) -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Barlow+Semi+Condensed:wght@600;700&family=Bebas+Neue&family=Caveat:wght@500;700&family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&family=Courier+Prime:wght@400;700&family=Dancing+Script:wght@500;700&family=Fredoka:wght@400;600&family=Inter:wght@400;600&family=Jost:wght@400;500&family=Libre+Baskerville&family=Old+Standard+TT:wght@400;700&family=Oswald:wght@400;600&family=Permanent+Marker&family=Playfair+Display:wght@400;600&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, a personal library
    IDEA a walnut bookcase: one shelf per genre, each book a spine
@@ -100,6 +102,11 @@ input[type=search].ctl{flex:1 1 200px}
 .go:hover{border-color:var(--acc)}
 .go:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .spine .sr{display:block;font:600 10px/12px "Instrument Sans",sans-serif;font-style:normal;white-space:nowrap;text-align:center;color:rgba(43,31,23,.8);text-shadow:0 0 1px rgba(255,251,242,.95),0 0 3px rgba(255,251,242,.85)}
+/* spines matched to the real book: its colour and a free font in the same style */
+.spine.rs{background-color:var(--bg);background-image:linear-gradient(90deg,rgba(0,0,0,.2),rgba(255,255,255,.16) 38%,rgba(0,0,0,.22));background-size:100% 100%;background-repeat:no-repeat}
+.spine.rs .v b{font-family:var(--tf),serif;font-weight:var(--tw);letter-spacing:var(--ls);color:var(--fg);text-shadow:var(--sh)}
+.spine.rs .v em{font-family:var(--af),sans-serif;font-weight:var(--aw);color:var(--ac);border-right-color:currentColor;text-shadow:none;opacity:.9}
+.spine.rs .v .sr{color:var(--ac);text-shadow:none;opacity:.85}
 
 /* v33: charcoal wall inside a wooden case, thick full-width planks, books in small groups between candles and plants */
 :root{--char:light-dark(#2e2d2c,#1f1e1d);--pTop:light-dark(#e9c992,#c9a46f);--pFr1:light-dark(#a8733f,#8c5f35);--pFr2:light-dark(#6f4826,#5a3a1f);--fw1:light-dark(#7c5333,#5e3e25);--fw2:light-dark(#5e3d24,#45301c);--wn1:light-dark(#4b3020,#35231a);--wn2:light-dark(#5e3d28,#43301f)}
@@ -209,7 +216,7 @@ const $=id=>document.getElementById(id);
 const statusOf=v=>v==='tbr'?['To read']:v==='read'?['Read']:['Currently reading','Did not finish'];
 const surname=a=>{const p=(a||'').split(',')[0].trim().split(/\s+/);return p[p.length-1]||''};
 const FT='600 12px "Sofia Sans Condensed",sans-serif',SF='600 10px "Instrument Sans",sans-serif',cv=document.createElement("canvas").getContext("2d");
-function wrap(t,L,f){cv.font=f||FT;const m=x=>cv.measureText(x).width,out=[];let cur="";
+function wrap(t,L,f,ls){cv.font=f||FT;const m=x=>cv.measureText(x).width+(ls||0)*x.length,out=[];let cur="";
   for(let w of t.split(/ +/).filter(Boolean)){
     while(m(w)>L){let k=w.length;while(k>1&&m(w.slice(0,k))>L)k--;if(cur){out.push(cur);cur=""}out.push(w.slice(0,k));w=w.slice(k)}
     const tr=cur?cur+" "+w:w;if(m(tr)<=L)cur=tr;else{out.push(cur);cur=w}}
@@ -222,17 +229,26 @@ const snum=b=>b.sn==null?'':' #'+(Number.isInteger(b.sn)?b.sn:/, Part \d+$/.test
 const serLab=b=>b.se?b.se+snum(b):'';
 const fullT=b=>b.se?b.t+' ('+serLab(b)+')':b.t;
 const MAXH=224,fnt=fs=>'600 '+fs+'px "Sofia Sans Condensed",sans-serif',mw=(t,f)=>{cv.font=f;return cv.measureText(t).width};
-function geo(b){const x=hash(b.t+b.a),lab=b.se?serLab(b).replace(/ #/,'\u00a0#'):'',tw=mw(b.sp,FT),sw=lab?mw(lab,SF):0;
-  let H=176+(x>>4)%32,fs=12;   // keep the title on one line: make the spine taller first, then shrink the type a little
+let SP={};   // spines matched to the real books, from spines.json ("title|author" -> colours and font)
+const spOf=b=>SP[b.t+'|'+b.a];
+function geo(b){const S=spOf(b),x=hash(b.t+b.a),lab=b.se?serLab(b).replace(/ #/,'\u00a0#'):'',sw=lab?mw(lab,SF):0;
+  const B0=S?Math.round(12*(S.z||1)*10)/10:12,tx=S&&S.caps?b.sp.toUpperCase():b.sp;
+  const F=f=>S?S.w+' '+f+'px "'+S.f+'",serif':fnt(f),LS=f=>S?(S.ls||0)*f:0,tw=mw(tx,F(B0))+LS(B0)*tx.length;
+  let H=176+(x>>4)%32,fs=B0;   // keep the title on one line: make the spine taller first, then shrink the type a little
   const need=Math.ceil(Math.max(tw+60,sw?sw+66:0));if(need>H)H=Math.min(MAXH,need);
-  if(tw+60>H)fs=Math.max(9.5,Math.floor(12*(H-60)/tw*10)/10);
-  const lines=tw*fs/12<=H-60?[b.sp]:wrap(b.sp,H-56,fnt(fs)),sl=lab?wrap(lab,H-40-12-10,SF):[];
-  return {x,H,fs,lines,sl,vw:lines.length*14+14+4+6+sl.length*12+(sl.length?2:0)}}
+  if(tw+60>H)fs=Math.max(Math.round(B0*.79*10)/10,Math.floor(B0*(H-60)/tw*10)/10);
+  const lh=S?Math.max(14,Math.round(fs*1.2)):14;
+  const lines=tw*fs/B0<=H-60?[tx]:wrap(tx,H-56,F(fs),LS(fs)),sl=lab?wrap(lab,H-40-12-10,SF):[];
+  return {x,H,fs,B0,lh,S,lines,sl,vw:lines.length*lh+14+4+6+sl.length*12+(sl.length?2:0)}}
 function btn(b,i,g,more){
   const x=g.x,[h,s,l0]=PAL[(x>>>3)%PAL.length],l=l0+((x>>>9)%7)-3,o=(x>>11)%17,H=g.H,vw=g.vw;
   const band=b.k==='Yes'?'<span class="tl" style="background:var(--yes)"></span>':b.k==='No'?'<span class="tl" style="background:var(--no)"></span>':'';
   const lab=fullT(b)+' by '+(b.a||'unknown author')+(b.k==='Yes'?', teen OK':b.k==='No'?', not teen OK':'');
-  return `<button class="spine st-${CLS[b.g]||"uns"}" data-i="${i}" title="${esc(lab)}" aria-label="${esc(lab)}" style="height:${H}px;width:${vw+10}px;--h:${h};--s:${s}%;--l:${l}%;--o:${o}px${more||''}">${band}<span class="v" style="height:${H-40}px;width:${vw}px">${g.lines.map(t=>`<b${g.fs<12?` style="font-size:${g.fs}px"`:''}>${esc(t)}</b>`).join('')}${g.sl.map(t=>`<i class="sr">${esc(t)}</i>`).join('')}<em>${esc(surname(b.a))}</em></span></button>`;
+  const S=g.S;let cls='st-'+(CLS[b.g]||'uns'),vars=`--h:${h};--s:${s}%;--l:${l}%;--o:${o}px`,bst=g.fs<12?` style="font-size:${g.fs}px"`:'',au=surname(b.a);
+  if(S){cls='rs';const af=S.af||S.f,aw=S.aw||(S.af?400:Math.max(400,S.w-200));
+    vars=`--bg:${S.bg};--fg:${S.fg};--tf:'${S.f}';--tw:${S.w};--ls:${S.ls||0}em;--sh:${S.sh||'none'};--af:'${af}';--aw:${aw};--ac:${S.ac||S.fg}`;
+    bst=` style="font-size:${g.fs}px;line-height:${g.lh}px"`;if(S.acaps||(S.caps&&!S.af))au=au.toUpperCase()}
+  return `<button class="spine ${cls}" data-i="${i}" title="${esc(lab)}" aria-label="${esc(lab)}" style="height:${H}px;width:${vw+10}px;${vars}${more||''}">${band}<span class="v" style="height:${H-40}px;width:${vw}px">${g.lines.map(t=>`<b${bst}>${esc(t)}</b>`).join('')}${g.sl.map(t=>`<i class="sr">${esc(t)}</i>`).join('')}<em>${esc(au)}</em></span></button>`;
 }
 function spine(b,i,t,left){
   const g=geo(b);
@@ -348,14 +364,17 @@ $('tabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)
 ['shelfSel','teenOnly','q'].forEach(id=>$(id).addEventListener('input',render));
 function placeScene(){const g=$('scenegap'),sc=document.querySelector('#room .scene');if(!g||!sc)return;const top=g.getBoundingClientRect().top+window.scrollY,vh=$('room').clientHeight||window.innerHeight;$('room').style.setProperty('--st',Math.max(0,Math.min(top,vh-sc.getBoundingClientRect().height))+'px')}
 let plT;window.addEventListener('resize',()=>{clearTimeout(plT);plT=setTimeout(placeScene,150)});placeScene();
-fetch('books.json').then(r=>r.json()).then(d=>{
+const okSpec=v=>v&&/^#[0-9a-f]{6}$/i.test(v.bg)&&/^#[0-9a-f]{6}$/i.test(v.fg)&&/^[A-Za-z0-9 ]+$/.test(v.f)&&(!v.af||/^[A-Za-z0-9 ]+$/.test(v.af))&&(!v.ac||/^#[0-9a-f]{6}$/i.test(v.ac))&&(!v.sh||/^[0-9.px #a-f]+$/i.test(v.sh))&&+v.w>=100&&+v.w<=900;
+Promise.all([fetch('books.json').then(r=>r.json()),fetch('spines.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([d,sp])=>{
   books=Array.isArray(d)?d:[];
+  SP={};for(const [k,v] of Object.entries(sp||{}))if(okSpec(v))SP[k]=v;   // a spine with a bad entry keeps its pastel look
   const c=s=>books.filter(b=>b.s===s).length,yes=books.filter(b=>b.k==='Yes').length,unv=books.filter(b=>b.k==='Unverified').length;
   $('figs').innerHTML=`<div>${c('To read')}<span>to read</span></div><div>${c('Read')}<span>read</span></div><div>${yes}<span>marked teen OK</span></div>`;
   if(!unv)$('checkNote').hidden=true;
   try{const v=localStorage.getItem('shelfView');if(v&&['tbr','read','other'].includes(v)){view=v;[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}}catch(_){}
   fillShelfSel();render();placeScene();
-  if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load(FT,'Ab'),document.fonts.load(SF,'Ab')]).then(()=>{render();placeScene()}).catch(()=>{});
+  if(document.fonts&&document.fonts.load){const fl=new Set([FT,SF]);for(const v of Object.values(SP)){fl.add(v.w+' 12px "'+v.f+'"');fl.add('400 12px "'+(v.af||v.f)+'"')}
+    Promise.allSettled([...fl].map(f=>document.fonts.load(f,'Ab'))).then(()=>{render();placeScene()})}
 }).catch(()=>{$('case').innerHTML='<div class="empty">The book list didn\'t load. Try reloading the page.</div>'});
 }
 </script>

@@ -465,4 +465,3 @@ Promise.all([fetch('books.json').then(r=>r.json()),fetch('spines.json').then(r=>
   const set=d=>{if(d===on)return;on=d;if(d){const h=B.offsetHeight;B.classList.add('docked');B.style.marginBottom=Math.max(0,h-B.offsetHeight)+'px'}else{B.classList.remove('docked');B.style.marginBottom=''}};
   const chk=()=>{const y=window.scrollY;if(!on&&y>160)set(true);else if(on&&y<40)set(false)};
   addEventListener('scroll',chk,{passive:true});addEventListener('resize',()=>{if(on){set(false);chk()}});chk()})();
-</script>

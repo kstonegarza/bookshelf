@@ -196,8 +196,8 @@ input[type=search].ctl{flex:1 1 200px}
   <div class="top">
     <div>
       <h1>Kristi's Bookshelf</h1>
-      <p class="lede">Everything from your StoryGraph library plus the books added in this channel, shelved by genre. Tap a spine for details.</p>
-      <p class="disc">About the teen marker: it shows what I was willing to let my 13-year-old read, judged mainly on sexual content. Tap a book to also see what reviews and parent guides say about its language, violence and adult themes, so other parents can weigh those for their own kids before recommending it. Books marked &ldquo;Kristi&#39;s rating: 18+&rdquo; have on-page sex scenes, rape or sexual violence according to those sources; &ldquo;Older teen&rdquo; marks books I&#39;d wait on until she&#39;s a little older. Both are my personal ratings and may differ from the publisher&#39;s age rating.</p>
+      <p class="lede">Tap a spine for details.</p>
+      <p class="disc">About the teen marker: it shows what I was willing to let my 13-year-old read, judged mainly on sexual content. Tap a book to also see what reviews and parent guides say about its language, violence and adult themes, so other parents can weigh those for their own kids before recommending it. 18+ marks books with explicit sexual content or anything else I&#39;d save for when she&#39;s an adult; &ldquo;Older teen&rdquo; marks books I&#39;d wait on until she&#39;s a little older. Both are my personal ratings and may differ from the publisher&#39;s age rating.</p>
       <a class="go" href="upcoming.html">Upcoming releases in your series →</a>
     </div>
     <div class="figs" id="figs"></div>
@@ -246,7 +246,7 @@ input[type=search].ctl{flex:1 1 200px}
     <p class="rate" id="dR"></p>
     <p class="desc" id="dX"></p>
   </div>
-  <div class="teen"><p class="tk" id="dK"></p><p class="tn" id="dN"></p><div class="cn" id="dCN"></div><p class="td">(The teen marker is what I was willing to let my 13-year-old read, judged mainly on sexual content. The language, violence and themes lines are what reviews and parent guides say, for other parents to weigh. My 18+ rating covers on-page sex, rape and sexual violence, and Older teen means I&#39;d wait until she&#39;s a little older; both may differ from the publisher&#39;s age rating.)</p></div>
+  <div class="teen"><p class="tk" id="dK"></p><p class="tn" id="dN"></p><div class="cn" id="dCN"></div><p class="td">(The teen marker is what I was willing to let my 13-year-old read, judged mainly on sexual content. The language, violence and themes lines are what reviews and parent guides say, for other parents to weigh. 18+ means explicit sexual content or anything else I&#39;d save for when she&#39;s an adult, and Older teen means I&#39;d wait until she&#39;s a little older; both may differ from the publisher&#39;s age rating.)</p></div>
 </div></div>
 
 <script>
@@ -525,4 +525,3 @@ Promise.all([fetch('books.json').then(r=>r.json()),fetch('spines.json').then(r=>
   const chk=()=>{const y=window.scrollY;if(!on&&y>160)set(true);else if(on&&y<40)set(false)};
   addEventListener('scroll',chk,{passive:true});addEventListener('resize',()=>{if(on){set(false);chk()}});chk()})();
 </script>
-
